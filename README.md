@@ -36,44 +36,12 @@ AI, places, and routing integrations run on the backend.
 
 ## Run status
 
-The `UI` branch contains a runnable Next.js + TypeScript frontend
-prototype. It uses sample data and does not require API keys or a configured
-`.env.local` file.
+This branch is a documentation-only proposal. It does not contain a runnable app.
+The initial UI prototype is on the separate `UI` branch; it has not been merged
+into `main`. The proposal describes planned behavior, not completed integrations.
 
-Requires Node.js 20.9+ and npm. From the project root:
-
-```sh
-npm install
-npm run dev
-```
-
-Open http://localhost:3000 to explore the itinerary, edit sample stops, switch
-budget views, and save inspiration links for the current session.
-
-Authentication, backend services, database persistence, AI planning, routing, and
-live collaboration are not connected yet. Changes reset on refresh.
-
-### Development checks
-
-```sh
-npm run lint
-npm run typecheck
-npm run build
-```
-
-## Current scope
-
-Next.js + TypeScript UI with an editable New York sample itinerary, day tabs,
-move/remove/undo controls, illustrative per-person/group budgets, and an inspiration
-link list. Changes are in-memory and reset on refresh. Other supported destinations
-show a placeholder rather than a misleading New York itinerary.
-
-Authentication, database persistence, AI planning, live prices/routes, social content
-retrieval, and shared editing are not connected. See `.env.example` for planned
-credentials and [the product plan](docs/product-plan.md) for architecture and scope.
-
-The proposal in `SPEC.md` describes the agreed direction, not completed integrations.
-The existing UI has not yet been aligned with every updated requirement.
+See [SPEC.md](SPEC.md#running-the-existing-ui-prototype) for the separate prototype's
+run instructions and sample-data limitations.
 
 ## Agent use
 
