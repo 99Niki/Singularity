@@ -43,7 +43,7 @@ export function dateRangeDayCount(start: string, end: string): string | undefine
 }
 
 // Deliberately limited pattern matching, not AI understanding.
-export function parseDemoRequest(text: string): Preferences {
+export function parseTripRequest(text: string): Preferences {
   const result: Preferences = {};
   const destination = text.match(/\bto\s+(new york|nyc|los angeles|chicago|san francisco|las vegas)\b/i)
     ?? text.match(/\b(new york|nyc|los angeles|san francisco|las vegas)\b/i);

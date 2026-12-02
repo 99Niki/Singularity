@@ -94,6 +94,8 @@ are not required for this local planner.
 - No sign-in, database persistence, public deployment, collaboration, or conversational
   editing of an existing plan. Full regeneration produces a confirmable new draft;
   direct editing is available without AI.
+- Known unresolved issue: a Leaflet `_leaflet_pos` lifecycle error was observed during
+  editing/navigation. Core provider requests succeeded, but map behavior needs further testing.
 
 ## Provider references checked during development
 

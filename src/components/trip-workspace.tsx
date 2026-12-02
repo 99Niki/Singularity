@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Compass, Plus, Send, Sparkles } from "lucide-react";
-import { parseDemoRequest, questions, type Preferences } from "@/lib/demo-intake";
+import { parseTripRequest, questions, type Preferences } from "@/lib/intake";
 import { TripTiming } from "./trip-timing";
 import { TravelerCount } from "./traveler-count";
 import { LiveGeneration, type ReadyDraft } from "./live-generation";
@@ -36,7 +36,7 @@ export function TripWorkspace() {
   function start(text: string) {
     if (!text.trim()) return;
     setRequest(text.trim());
-    setPreferences(parseDemoRequest(text));
+    setPreferences(parseTripRequest(text));
     setStarted(true);
     setHistory([]);
     setAnswer("");

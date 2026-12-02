@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Users } from "lucide-react";
-import { normalizeTravelerCount } from "@/lib/demo-intake";
+import { normalizeTravelerCount } from "@/lib/intake";
 
 export function TravelerCount({ onConfirm }: { onConfirm: (value: string) => void }) {
   const [selection, setSelection] = useState("1");

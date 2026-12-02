@@ -84,7 +84,7 @@ changing the host/port is not a substitute for those safeguards.
 
 1. Enter a request, for example:
 
-   > Help me plan a relaxed solo 2day trip to Seattle, USA, with flexible dates and a $500 per-person budget.
+   > A relaxed solo 2day trip to Seattle, USA, flexible dates, $500 per person.
 
 2. Answer only the missing questions; choose dates with a calendar or keep them
    flexible. Specify whether the budget covers the whole trip or destination spending.
@@ -110,6 +110,13 @@ Between-stop walking estimates: approximately 6, 6, and 7 minutes
 This is a **past example**, not a saved itinerary or current availability claim.
 Your output varies with answers, provider data, and AI generation. Times and visit
 durations are estimates; confirm opening hours and accessibility with venues.
+
+### Known issues
+
+- Intake uses lightweight pattern matching, not AI understanding. Unrecognized
+  phrasing may require an extra answer; review preferences before generation.
+- A Leaflet map lifecycle error (`_leaflet_pos`) was observed during editing/
+  navigation. It remains unresolved; map behavior is not fully reliable yet.
 
 ## Settings and defaults
 
@@ -169,12 +176,12 @@ src/
     server/            Private provider adapters, job access, HTTP/cost guards
     live-types.ts      Shared live plan and route types
     live-validation.ts Request, AI-output, and schedule checks
-    demo-intake.ts     Local preference parsing (name retained from the prototype)
+    intake.ts          Local preference parsing and question definitions
 tests/                 Offline intake/validation tests
 docs/                  Product plan and live setup/limitations
 ```
 
-Legacy sample-data helpers are not used to substitute for live provider failures.
+No fixed sample itinerary is bundled as a fallback for live provider failures.
 Clerk, PostgreSQL/Supabase, and Drizzle remain planned follow-up integrations.
 
 ## Agent use

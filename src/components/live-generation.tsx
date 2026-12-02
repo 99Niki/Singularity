@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
 import type { Destination, JobResponse, LivePlan, PlanAccess } from "@/lib/live-types";
-import type { Preferences } from "@/lib/demo-intake";
+import type { Preferences } from "@/lib/intake";
 
 export interface ReadyDraft { access: PlanAccess; plan: LivePlan }
 

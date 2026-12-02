@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CalendarDays, Check } from "lucide-react";
-import { dateRangeDayCount, normalizeDayCount, type Preferences } from "@/lib/demo-intake";
+import { dateRangeDayCount, normalizeDayCount, type Preferences } from "@/lib/intake";
 
 export function TripTiming({ preferences, onConfirm }: {
   preferences: Preferences;
