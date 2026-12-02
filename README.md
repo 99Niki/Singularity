@@ -1,4 +1,4 @@
-Travelers waste time turning scattered recommendations into a practical trip plan. The smallest version is one web workspace that turns a trip request and preferences into an editable, day-by-day itinerary for one city.
+Travelers waste time turning scattered recommendations into a practical trip plan. The smallest version is one web workspace that turns a trip request and a few preference questions into an editable, day-by-day itinerary for one city.
 
 # Singularity
 
@@ -7,7 +7,8 @@ is planned for a later phase.
 
 ## MVP scope
 
-- English-language web app for New York, Los Angeles, Chicago, San Francisco, and Las Vegas.
+- English-language web app for planning trips to U.S. cities, initially New York,
+  Los Angeles, Chicago, San Francisco, and Las Vegas.
 - One destination per trip; exact dates and a confirmed hotel are optional.
 - Prominent homepage chat with no initial sign-in; conversational buttons, free text,
   and “you decide,” asking only for missing preferences.
@@ -39,16 +40,8 @@ This branch is a documentation-only proposal. It does not contain a runnable app
 The initial UI prototype is on the separate `UI` branch; it has not been merged
 into `main`. The proposal describes planned behavior, not completed integrations.
 
-From a checkout of the UI branch:
-
-```sh
-npm install
-npm run dev
-```
-
-Open http://localhost:3000. The current prototype uses sample data and needs no API
-keys. Authentication, persistence, AI, routing, and collaboration are not connected
-yet; session edits reset on refresh.
+See [SPEC.md](SPEC.md#running-the-existing-ui-prototype) for the separate prototype's
+run instructions and sample-data limitations.
 
 ## Agent use
 
