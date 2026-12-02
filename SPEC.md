@@ -2,7 +2,12 @@
 
 ## Project stage
 
-Singularity is at the planning stage. This document describes the intended product,
+**UI branch status:** development has begun on a live local prototype. See
+[`docs/live-planner.md`](docs/live-planner.md) for connected features, local setup,
+privacy/cost guards, and known limitations. The requirements below still describe
+the intended product, not a claim that all MVP capabilities are implemented.
+
+Singularity is in early development. This document describes the intended product,
 agreed first-release scope, and proposed technical direction. It is not a record of
 completed implementation or a claim that integrations are already available.
 
@@ -65,6 +70,9 @@ specified below; their requirements must not delay the core prototype.
 - In the later account-backed phase, use Clerk Google sign-in and email verification
   for private saved trips and joining shared trips; do not build custom authentication.
 - Support English and five cities: New York, Los Angeles, Chicago, San Francisco, Las Vegas.
+- Validate those five cities first. The live local prototype may also resolve other
+  cities through provider lookup, with experimental coverage rather than an
+  unrestricted worldwide quality/availability promise.
 - Plan one destination per trip. New York is the proposed initial validation city,
   with all five cities included in the intended first-release coverage.
 - Collect trip length, optional dates, departure location when relevant, traveler count,
@@ -252,33 +260,30 @@ End users will access the hosted application through a browser; no installation 
 intended. The initial core prototype starts without sign-in. Clerk sign-in will be
 introduced for private account-backed saving and joining shared trips in a later phase.
 
-For development, the planned workflow is a Node.js/npm environment, a local Next.js
-server, environment-based service credentials, and PostgreSQL migrations. Exact
-installation commands, environment variables, and deployment instructions will be
-documented when implementation begins and providers are selected. No executable setup
-is being promised at the planning stage.
+For current development, use Node.js/npm, a local Next.js server, and private
+environment-based service credentials. See [README.md](README.md) for exact local
+commands and settings. PostgreSQL migrations belong to the later
+account-backed persistence phase; they are not required to run the live prototype.
 
 ### Running the existing UI prototype
 
-The proposal on `main` has no runnable application or package manifest. The
-`UI` branch contains a sample-data UI prototype, not the live-data MVP described above.
-To try it without switching or overwriting the current working directory, create a
-separate checkout from the repository root:
+The runnable implementation is on `UI`. To use a separate checkout without
+overwriting the current working directory:
 
 ```sh
 git worktree add ../Singularity-ui-preview UI
 cd ../Singularity-ui-preview
-npm install
-npm run dev
+npm ci
+cp .env.example .env.local
+npm run dev -- --hostname 127.0.0.1 --port 3001
 ```
 
 Use an unused checkout path; if `UI` is already checked out elsewhere, use that
-existing checkout instead. Open http://localhost:3000 (or the URL printed by Next.js
-if that port is occupied). No service keys are needed for the sample-data prototype.
-It does not provide real AI planning, authentication, persistence, routing, or
-collaboration; session edits reset on refresh. These commands are documented from
-the prototype's package scripts, not a claim that its runtime was tested in this
-documentation update.
+existing checkout instead. Set Gemini/Geoapify keys in `.env.local` before using
+live lookup/generation; do not overwrite an existing environment file. Open
+http://localhost:3001. Live places, AI scheduling, maps, and walking/driving estimates
+are connected; authentication, persistence, collaboration, and flight/hotel prices
+are not. Session edits reset on refresh. Production live endpoints remain disabled.
 
 ## Budget and feasibility
 

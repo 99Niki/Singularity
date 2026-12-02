@@ -2,10 +2,13 @@
 
 ## Project scope
 
-- Treat this as a new project at the planning stage. Do not begin implementation until requested.
+- The project is in early development. Follow the live local MVP boundaries; do not
+  implement deferred features or expand scope without a user request.
 - Follow `SPEC.md` and keep the MVP small. Ask before expanding the agreed scope.
 - Build a personal-first web app with optional collaboration, not a group-only planner.
 - Start with English and one destination per trip across the five agreed US cities.
+- The live local prototype may accept other provider-resolved cities as experimental
+  coverage; validate the original five first and never promise complete worldwide data.
 - Use a colorful, social-inspiration design that works on desktop and mobile.
 - Prioritize the homepage chat → missing-preference questions → itinerary/map →
   editing flow. Defer sign-in, private account saving, collaboration, and social
@@ -33,6 +36,9 @@
 - Clearly label assumptions, estimates, missing information, and sample data.
 - Respect TikTok/Instagram access restrictions and provider terms; do not promise unrestricted scraping.
 - Start with a $0 prototype budget where practical. Ask before enabling paid services.
+- Keep anonymous live provider endpoints local-development-only until authentication,
+  durable jobs/quotas, and public-release access controls are implemented. Do not
+  expose private keys, provider error bodies, or raw sensitive preference text.
 - Limit AI usage while keeping saved trips viewable and manually editable after quota exhaustion.
 - Preserve user edits; require confirmation before applying AI-generated replacements.
 
