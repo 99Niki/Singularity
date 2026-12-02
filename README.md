@@ -1,19 +1,30 @@
-Travelers waste time turning scattered recommendations into a practical trip plan. The smallest version is one itinerary workspace that turns their preferences into an editable, day-by-day plan for one city.
+Travelers waste time turning scattered recommendations into a practical trip plan. The smallest version is one web workspace that turns a trip request and a few preference questions into an editable, day-by-day itinerary for one city.
 
 # Singularity
 
-A personal-first travel planner with optional shared editing. Start with your own
-trip, then invite others to view and edit the same plan.
+A personal-first travel planner. Start with your own trip; optional shared editing
+is planned for a later phase.
 
 ## MVP scope
 
-- English-language web app for New York, Los Angeles, Chicago, San Francisco, and Las Vegas.
+- English-language web app for planning trips to U.S. cities, initially New York,
+  Los Angeles, Chicago, San Francisco, and Las Vegas.
 - One destination per trip; exact dates and a confirmed hotel are optional.
-- Conversational preferences followed by a complete itinerary draft.
-- Editable stops, suggested timing, meal breaks, and API-backed transportation estimates.
+- Prominent homepage chat with no initial sign-in; conversational buttons, free text,
+  and “you decide,” asking only for missing preferences.
+- Complete itinerary with adjustable times, restaurant suggestions, and API-backed
+  transportation estimates, displayed with a map and chat available alongside.
+- Add, delete, reorder, and move stops between days; refresh route estimates
+  automatically, but ask before shifting user-set times and flag schedule conflicts.
 - Per-person or whole-group budgets with clearly labeled cost estimates.
-- Clerk accounts and optional invitation-based collaboration.
-- Saved TikTok and Instagram inspiration links, not unrestricted social scraping.
+- Explicit budget coverage: whole trip including flights/accommodation, or destination spending.
+- Real flight/hotel options and external booking links where available; authorized
+  Airbnb listings or a clearly labeled search link. Never invent prices or availability.
+- Later phases: Clerk accounts/private saving, optional invitation-based collaboration,
+  and saved TikTok/Instagram inspiration links, not unrestricted social scraping.
+
+First validate chat → itinerary → editing. Sign-in is deferred, not replaced with
+insecure sharing; anonymous persistence is still undecided.
 
 See [SPEC.md](SPEC.md) for requirements, exclusions, and proposed setup.
 See [AGENTS.md](AGENTS.md) for implementation instructions.
@@ -60,3 +71,17 @@ show a placeholder rather than a misleading New York itinerary.
 Authentication, database persistence, AI planning, live prices/routes, social content
 retrieval, and shared editing are not connected. See `.env.example` for planned
 credentials and [the product plan](docs/product-plan.md) for architecture and scope.
+
+The proposal in `SPEC.md` describes the agreed direction, not completed integrations.
+The existing UI has not yet been aligned with every updated requirement.
+
+## Agent use
+
+OpenCode was used to inspect repository branches, clarify the product requirements
+through questions, and revise the proposal documentation. The user chose the
+chat-first flow, deferred sign-in, and approved the planning/editing priorities.
+These documentation revisions do not implement or validate live travel integrations.
+
+[AGENTS.md](AGENTS.md) records the agent's scope, stack, security, cost, and testing
+constraints. Implementation requires a separate request; commits, pushes, paid
+services, and deployments also require approval.

@@ -7,12 +7,20 @@
 - Build a personal-first web app with optional collaboration, not a group-only planner.
 - Start with English and one destination per trip across the five agreed US cities.
 - Use a colorful, social-inspiration design that works on desktop and mobile.
+- Prioritize the homepage chat → missing-preference questions → itinerary/map →
+  editing flow. Defer sign-in, private account saving, collaboration, and social
+  inspiration features until the core planning experience is validated.
+- Ask explicitly whether budget covers flights/accommodation or destination spending.
+- Refresh available route estimates after edits, but request confirmation before
+  shifting user-set times. Flag conflicts and preserve manual edits.
 
 ## Language and framework
 
 - Use TypeScript, Next.js, and React for the frontend and backend.
 - Use PostgreSQL hosted on Supabase, with Drizzle for database access and migrations.
 - Use Clerk for Google sign-in and email verification; do not build custom authentication.
+- Introduce Clerk in the later account-backed phase, not as a prerequisite for the
+  initial prototype. Do not expose private saved trips or sharing without authentication.
 - Keep code readable and components small. Avoid unnecessary dependencies and services.
 
 ## Security, data, and cost
@@ -35,6 +43,8 @@
 - When implementation begins, check types, lint, builds, permissions, and key user flows.
 - Check mobile layouts and keyboard accessibility. Report limitations and failures honestly.
 - Keep documentation aligned with agreed plans; do not describe planned features as completed.
+- Document agent assistance and user decisions honestly. Distinguish sample-data
+  prototypes, planned integrations, and tested behavior; never claim unrun checks passed.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

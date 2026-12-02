@@ -25,21 +25,63 @@ or invite others to work on exactly the same plan without starting over.
 
 ## Planned MVP capabilities
 
+### Core MVP boundary
+
+The smallest deliverable is one responsive planning workspace: enter a trip request,
+answer missing preference questions, generate a day-by-day itinerary, and edit it.
+Support English and one destination from the five agreed cities; validate New York
+first. Solo/group describes the travelers, not a requirement for shared accounts.
+
+**In the core MVP:** conversational intake, explicit budget coverage, all-day itinerary
+generation, restaurant/meal suggestions, a map with route context, manual stop/time
+editing, targeted AI refinements with confirmation, and honest estimate/error states.
+Real flight/hotel options are supporting information when provider access allows;
+unavailable options must not block the destination itinerary. No provider data may
+be fabricated to make the flow appear complete.
+
+**Not in the core MVP:** sign-in, account-backed saving, multi-user editing, social
+inspiration imports, in-app booking/payments, multi-city trips, or a public social
+feed. Account saving, collaboration, and saved social links are follow-up phases
+specified below; their requirements must not delay the core prototype.
+
+### Delivery priorities
+
+- First validate the core flow: prominent homepage chat → preference questions →
+  complete itinerary → direct and conversational editing.
+- Defer sign-in and account setup while validating this experience. Do not block the
+  initial flow with authentication or imply that anonymous plans are privately saved
+  to an account. Anonymous persistence and retention are not yet decided.
+- Add account-backed saving, optional shared editing, and social inspiration after
+  the core planning experience is validated. These remain planned follow-up scope,
+  not requirements for the first core prototype.
+- Before introducing private saved trips or sharing, implement Clerk authentication
+  and backend permissions. Deferring sign-in does not authorize insecure shared access.
+
 ### 1. Account and trip setup
 
-- Require an account to create or join a trip. Use Clerk Google sign-in and email verification.
+- Open directly to a prominent chat input near the center/top of the homepage,
+  with an example such as “Help me plan a three-day trip from Chicago to New York.”
+  Do not require sign-in in the initial core prototype.
+- In the later account-backed phase, use Clerk Google sign-in and email verification
+  for private saved trips and joining shared trips; do not build custom authentication.
 - Support English and five cities: New York, Los Angeles, Chicago, San Francisco, Las Vegas.
 - Plan one destination per trip. New York is the proposed initial validation city,
   with all five cities included in the intended first-release coverage.
 - Collect trip length, optional dates, departure location when relevant, traveler count,
   interests, pace, transportation/accessibility needs, and accommodation preferences.
 - Ask only for missing information, a few questions at a time. Allow optional answers to be skipped.
-- Offer quick-choice answers where useful and allow “you decide.” Save answers as
+- Use conversational follow-up questions with clickable choices, free-text answers,
+  and “you decide.” Skip questions already answered in the initial request.
+- Offer busy, balanced, and relaxed pace choices, plus interests such as landmarks,
+  food, local neighborhoods, shopping, nightlife, and nature.
+- Offer quick-choice answers where useful and allow “you decide.” Keep answers as
   structured preferences so later requests such as “make it cheaper” do not require starting over.
 - Let one person provide preferences for all travelers initially; do not require
   separate questionnaires from each person.
 - Keep traveler count separate from the number of people collaborating.
 - Allow per-person or whole-group budget input. Label currency and budget basis explicitly.
+- Explicitly ask whether the budget includes flights and accommodation or only
+  destination spending. Do not infer its coverage from the amount.
 - Permit exploratory planning without exact dates or a confirmed hotel. Show assumptions,
   including the provisional starting area, and let users change them.
 - When dates or accommodation are confirmed later, recheck affected hours, routes,
@@ -49,6 +91,8 @@ or invite others to work on exactly the same plan without starting over.
 
 - Generate all days at once from structured preferences and verified place candidates.
 - Show each stop's name, location, reason to visit, estimated visit duration, and suggested start time.
+- Show adjustable suggested time ranges, restaurant suggestions/meal breaks, and
+  the transportation mode and estimated travel time between stops.
 - Explain why a place is appealing and why the day's stops fit together, using
   grounded summaries rather than fabricated claims or copied review text.
 - Include meal breaks and suggested transportation with API-backed travel-time estimates.
@@ -59,6 +103,11 @@ or invite others to work on exactly the same plan without starting over.
 - Present a flexible schedule rather than a rigid minute-by-minute agenda. Show
   daily visit/travel totals and warn when a day appears overpacked.
 - Recalculate affected routes after edits settle. Clearly mark pending or unavailable estimates.
+- Refresh travel estimates automatically when service access is available, but ask
+  before shifting user-set times. Flag overlaps, opening-hour conflicts, and
+  insufficient travel time instead of silently changing the user's schedule.
+- Let users manually adjust stop times as well as delete, reorder, and move stops
+  to another day. Keep the schedule usable when route estimates are unavailable.
 - Preserve manual edits: AI regeneration creates a preview that requires confirmation.
 - Reject or refresh outdated previews if the shared trip changed during generation.
 - Keep an activity history and support undoing recent edits.
@@ -73,13 +122,17 @@ or invite others to work on exactly the same plan without starting over.
 - Flight estimates require appropriate departure/date information and provider access.
   Missing flight data remains explicitly unavailable and does not block itinerary generation.
 - Accommodation/transport suggestions may link out to providers; no in-app booking.
+- Offer a small set of real flight and hotel options with external booking links
+  when authorized provider data is available. Include Airbnb listings only through
+  authorized access; otherwise an Airbnb search link is acceptable and must not be
+  presented as a verified listing, price, or availability result.
 - Suggest a small set of hotels and relevant flight or intercity rail options with
   trade-offs when data is available. Provider access and geographic coverage still
   need evaluation; unavailable suggestions must not block the core destination plan.
 - Identify sample values, live quotes, and broad estimates distinctly. Account for taxes
   and fees where available; otherwise disclose exclusions.
 
-### 4. Optional shared workspace
+### 4. Optional shared workspace — follow-up phase
 
 - Trips are private by default. Owners can create and revoke invitation links.
 - A recipient must sign in and explicitly accept before becoming a member.
@@ -95,7 +148,7 @@ or invite others to work on exactly the same plan without starting over.
 - Distinguish travelers from collaborators: a person can plan for several travelers
   without inviting them, or invite someone to help plan a solo trip.
 
-### 5. Social inspiration
+### 5. Social inspiration — follow-up phase
 
 - Save HTTPS TikTok and Instagram source links to a trip's ideas list.
 - Let users associate an idea with a verified place, manually if the content cannot be accessed.
@@ -131,14 +184,18 @@ availability. Never invent reviews or imply that inaccessible comments were anal
 
 ## Intended user journey
 
-1. Open the web app and create an account or sign in.
-2. Describe a trip and answer only the relevant missing questions.
-3. Review visible assumptions and receive a complete day-by-day draft.
-4. Explore the plan, budget estimates, and available place/transport information.
-5. Edit stops directly or request a conversational refinement; review proposed AI changes.
-6. Save TikTok/Instagram inspiration and associate ideas with places.
-7. Optionally invite other people, who sign in and explicitly join the same trip.
-8. Return to the saved workspace and continue planning alone or together.
+1. Open the web app and immediately see a prominent chat box; no initial sign-in step.
+2. Describe a trip, for example “Help me plan a three-day trip from Chicago to New York.”
+3. Answer only missing preference questions through buttons, free text, or “you decide.”
+4. Review visible assumptions and receive a complete day-by-day draft, with real
+   flight/accommodation options where available and explicit unavailable states otherwise.
+5. Explore the itinerary and map, budget estimates, restaurants, and transport information.
+6. Edit stops and times directly or request a conversational refinement; review
+   proposed AI changes and schedule adjustments before applying them.
+7. In later phases, sign in to save private trips, optionally invite collaborators,
+   and save TikTok/Instagram inspiration associated with places.
+8. Once account-backed saving is implemented, return to the saved workspace and
+   continue planning alone or together.
 
 ## Experience and design direction
 
@@ -146,6 +203,10 @@ availability. Never invent reviews or imply that inaccessible comments were anal
 - Colorful, welcoming, social-inspiration styling rather than a plain chat interface.
 - A cohesive workspace for conversational intake, day-by-day itinerary, map/route
   context, budget details, saved inspiration, and sharing controls.
+- Begin with the chat input as the homepage's central focus. After generation,
+  emphasize the day-by-day itinerary and map, with chat alongside on desktop and
+  accessible through a tab/panel on mobile. Inspiration and sharing controls arrive
+  in their follow-up phases, not as blockers for the core experience.
 - Clear separation between confirmed information, estimates, assumptions, and missing data.
 - Accessible controls, readable content, keyboard navigation, and helpful loading/error states.
 - Personal planning must feel complete without ever creating a group or sending an invitation.
@@ -161,7 +222,8 @@ availability. Never invent reviews or imply that inaccessible comments were anal
 
 Place comments, voting, presence indicators, personal notes, and individual preference
 merging were discussed as possible enhancements. They are not confirmed first-release
-requirements. A shared activity history and safe editing remain part of the core plan.
+requirements. Safe editing and undo remain core; shared activity history accompanies
+the later collaboration phase.
 
 Fabricated places, ratings, reviews, hours, routes, or quotes are unacceptable at any stage.
 
@@ -187,13 +249,36 @@ Fabricated places, ratings, reviews, hours, routes, or quotes are unacceptable a
 ## Access and planned setup
 
 End users will access the hosted application through a browser; no installation is
-intended. They will sign in through Clerk before creating or joining trips.
+intended. The initial core prototype starts without sign-in. Clerk sign-in will be
+introduced for private account-backed saving and joining shared trips in a later phase.
 
 For development, the planned workflow is a Node.js/npm environment, a local Next.js
 server, environment-based service credentials, and PostgreSQL migrations. Exact
 installation commands, environment variables, and deployment instructions will be
 documented when implementation begins and providers are selected. No executable setup
 is being promised at the planning stage.
+
+### Running the existing UI prototype
+
+The proposal on `main` has no runnable application or package manifest. The
+`UI` branch contains a sample-data UI prototype, not the live-data MVP described above.
+To try it without switching or overwriting the current working directory, create a
+separate checkout from the repository root:
+
+```sh
+git worktree add ../Singularity-ui-preview UI
+cd ../Singularity-ui-preview
+npm install
+npm run dev
+```
+
+Use an unused checkout path; if `UI` is already checked out elsewhere, use that
+existing checkout instead. Open http://localhost:3000 (or the URL printed by Next.js
+if that port is occupied). No service keys are needed for the sample-data prototype.
+It does not provide real AI planning, authentication, persistence, routing, or
+collaboration; session edits reset on refresh. These commands are documented from
+the prototype's package scripts, not a claim that its runtime was tested in this
+documentation update.
 
 ## Budget and feasibility
 
@@ -215,6 +300,7 @@ when AI quotas are exhausted; route updates may need to wait for service availab
 - Exact generation quotas, maximum trip size, and a sustainable public-launch budget.
 - Authenticated realtime integration and the approach to concurrent edits and undo.
 - Whether weather, voting, comments, or personal notes should follow the first release.
+- Anonymous prototype persistence/retention and the later transition to account-backed saving.
 
 These decisions should refine the implementation plan without changing the agreed
 personal-first experience, five-city scope, or shared-editing permissions.
