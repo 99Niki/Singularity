@@ -7,8 +7,9 @@
 - Previous answers (including recognized prompt details) and the final preference
   review have Edit buttons. Edits preserve other answers and existing itinerary
   edits; an outdated draft is cleared, not silently applied to the current plan.
-  Group trips ask for total traveler count, including the planner, or allow an
-  explicitly undecided count.
+  Travel-party intake uses separate steps: solo/group → total group size → budget.
+  Solo skips headcount; groups include the planner and may explicitly leave the
+  count undecided. The group-size step can go back to the solo/group choice.
 - Geoapify resolves the city; the user confirms the actual city/country result.
   Lookup is not hardcoded to New York or the original five validation cities.
   Other destinations are experimental and depend on provider coverage.

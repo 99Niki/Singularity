@@ -104,13 +104,13 @@ export function TripWorkspace() {
             <div className="question-content" aria-live="polite" aria-atomic="true">
               {question ? <>
                 <span className="eyebrow">LET’S MAKE IT FEEL LIKE YOU</span>
-                <h2 ref={questionRef} tabIndex={-1}>{isTimingQuestion ? "When’s your little escape?" : question.title}</h2>
+                {question.key !== "travelers" && <h2 ref={questionRef} tabIndex={-1}>{isTimingQuestion ? "When’s your little escape?" : question.title}</h2>}
                 {editingKey && <button className="subtle-button" onClick={() => {
                   setEditingKey(null);
                   setAnswer("");
                   requestAnimationFrame(() => questionRef.current?.focus());
                 }}>Cancel edit · keep previous answer</button>}
-                {isTimingQuestion ? <TripTiming key={question.key} preferences={preferences} onConfirm={savePreferences} /> : question.key === "travelers" ? <TravelerCount key={preferences.travelers ?? "new"} value={preferences.travelers} onConfirm={respond} /> : <>
+                {isTimingQuestion ? <TripTiming key={question.key} preferences={preferences} onConfirm={savePreferences} /> : question.key === "travelers" ? <TravelerCount key={preferences.travelers ?? "new"} value={preferences.travelers} headingRef={questionRef} onConfirm={respond} /> : <>
                 <div className="answer-choices">{question.choices.map((choice) => <button key={choice} onClick={() => respond(choice)}>{choice}</button>)}</div>
                 <form className="answer-form" onSubmit={(event) => { event.preventDefault(); respond(answer); }}>
                   <label className="sr-only" htmlFor="custom-answer">Your answer</label>
