@@ -28,7 +28,7 @@ guarantee.
 | Replacement safety | Preference changes do not rewrite the current plan. Opening a different generated draft requires confirmation before replacing an opened plan. |
 | Lifetime | Local, session-only planning. Refresh clears the trip; backend access expires. No account-backed saving. |
 | Local checks | Offline tests, types, lint, production compilation, and a built-app production-safety smoke check pass locally. |
-| CI workflow | GitHub Actions is configured to run the checks on pushes, pull requests, and merge-queue entries, save a test report, and use no provider keys. The improved workflow still needs its first GitHub run. |
+| CI workflow | GitHub Actions runs the checks on pushes, pull requests, and merge-queue entries, saves a test report, and uses no provider keys. The improved workflow passed its first GitHub run. |
 
 See the [implementation guide](live-planner.md) for source coverage, safeguards,
 known failures, and what has actually been tested.

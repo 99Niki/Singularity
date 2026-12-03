@@ -267,9 +267,9 @@ cancellation for superseded runs. It needs no provider keys and does not deploy.
    Keeping this stable name lets repository administrators require one status for
    merges.
 
-The previous version of this workflow passed on `dev` pushes. The revised workflow
-must still be observed on its first GitHub run; local success does not prove the
-GitHub configuration or runner environment.
+The improved workflow passed on its first `dev` run: code checks, the production
+build/smoke job, and the summary check all succeeded. That verifies this workflow
+in the GitHub runner, not the repository's branch-protection settings.
 
 After that run succeeds, a repository administrator can require **Quality checks**
 and pull requests for `main` under **Settings → Rules → Rulesets** (availability
@@ -312,7 +312,7 @@ simplified place cards, and visitor-focused wording.
 | Place facts | A live Mmuseumm introduction described its contemporary-artifact/cabinet-of-curiosities display. | Traveler-review evidence or a ranking claim. |
 | Browser fixtures | Intake edits, compact-card loading, source text/credits, missing states, and preservation of stop times were checked using labeled test data. | A full new live-AI itinerary test. |
 | Responsive/accessibility checks | Compact-card HTML/CSS fit in a 390px iframe without overflow; website links had 44px targets and source links were focusable. | A full real-device or complete keyboard-accessibility audit. |
-| CI automation | The earlier workflow passed on four consecutive `dev` pushes. The improved workflow adds a separate build/smoke job, a saved test report, and a summary check. | The revised workflow has not yet run on GitHub, and required-merge-check settings are not verified. |
+| CI automation | The improved workflow passed on its first `dev` run with separate code-check and build/smoke jobs, a saved test report, and a successful summary check. | Required-merge-check and branch-protection settings are separate repository settings and are not verified. |
 
 Earlier browser checks also exercised a now-retired expanded contact/review panel;
 those historical checks are not evidence for UI controls that no longer exist.

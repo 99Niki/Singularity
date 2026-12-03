@@ -189,8 +189,8 @@ need separate checks.
 **GitHub Actions** runs the workflow on pushes, pull requests, the merge queue, and
 manual runs. It separates code checks from the production build/smoke test, saves
 a JUnit test report, uses pinned action versions, needs no provider keys, and does
-not deploy. The earlier workflow passed on `dev`; confirm the improved workflow on
-its first GitHub run before relying on branch protection.
+not deploy. The improved workflow passed on its first `dev` run; branch-protection
+settings still need to be configured separately.
 
 Work on a feature branch, review changes through a pull request, and merge after
 checks pass. See [development and CI](docs/live-planner.md#development-and-ci)
