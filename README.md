@@ -28,8 +28,9 @@ itinerary you can edit.
 - Follow the map and estimated walking/driving routes.
 - Change times and durations; move, reorder, add, or remove stops; undo the last edit.
 
-Start with **New York, Los Angeles, Chicago, San Francisco, or Las Vegas**.
-Other cities are experimental and depend on provider coverage.
+Start with **New York, Los Angeles, Chicago, San Francisco, or Las Vegas**—the
+best-validated destinations. You can also plan other cities experimentally; place,
+photo, and provider coverage may be incomplete.
 
 ## Quick start
 
