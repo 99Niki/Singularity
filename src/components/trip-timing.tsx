@@ -8,16 +8,16 @@ export function TripTiming({ preferences, onConfirm }: {
   preferences: Preferences;
   onConfirm: (timing: Preferences) => void;
 }) {
-  const [mode, setMode] = useState<"dates" | "flexible">(preferences.dates ? "flexible" : "dates");
-  const [start, setStart] = useState("");
-  const [end, setEnd] = useState("");
+  const [mode, setMode] = useState<"dates" | "flexible">(preferences.startDate || !preferences.dates ? "dates" : "flexible");
+  const [start, setStart] = useState(preferences.startDate ?? "");
+  const [end, setEnd] = useState(preferences.endDate ?? "");
   const [days, setDays] = useState(preferences.length?.split(" ")[0] ?? "");
   const length = mode === "dates" ? dateRangeDayCount(start, end) : normalizeDayCount(days);
   const conflict = mode === "dates" && length && preferences.length && length !== preferences.length;
   const reversed = start && end && end < start;
 
   return <div className="trip-timing">
-    {preferences.length && <p className="timing-known"><Check size={14} /> {preferences.length} already noted from your request.</p>}
+    {preferences.length && <p className="timing-known"><Check size={14} /> {preferences.length} currently noted.</p>}
     <div className="timing-modes" aria-label="Trip timing options">
       <button aria-pressed={mode === "dates"} onClick={() => setMode("dates")}><CalendarDays size={15} /> Choose dates</button>
       <button aria-pressed={mode === "flexible"} onClick={() => setMode("flexible")}>Dates are flexible</button>
@@ -27,7 +27,7 @@ export function TripTiming({ preferences, onConfirm }: {
       if (!length) return;
       onConfirm({
         length,
-        dates: mode === "dates" ? `${start} → ${end}` : preferences.dates || "Still flexible",
+        dates: mode === "dates" ? `${start} → ${end}` : preferences.startDate ? "Still flexible" : preferences.dates || "Still flexible",
         ...(mode === "dates" ? { startDate: start, endDate: end } : {}),
       });
     }}>

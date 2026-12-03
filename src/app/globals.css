@@ -81,6 +81,8 @@ textarea::placeholder { color: #a099a2; }
 .answer-history { max-height: 175px; overflow-y: auto; margin: 5px 20px; padding: 12px; background: #faf5ef; border-radius: 10px; }
 .answer-history > div { font-size: 11px; padding: 8px 0; line-height: 1.7; }
 .answer-history p { color: var(--muted); }
+.preference-edit { display: block; min-height: 44px; padding: 10px 12px; color: var(--purple); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.answer-history strong { overflow-wrap: anywhere; }
 .preview-copy { color: var(--muted); line-height: 1.8; font-size: 12px; }
 .preferences-summary { font-size: 11px; margin: 16px 0; }
 summary { cursor: pointer; color: var(--purple); }

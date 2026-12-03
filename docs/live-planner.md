@@ -4,6 +4,11 @@
 
 - Existing conversational intake collects destination, dates/duration, travelers,
   budget amount/basis/coverage, pace, interests, transport/accessibility, and stay.
+- Previous answers (including recognized prompt details) and the final preference
+  review have Edit buttons. Edits preserve other answers and existing itinerary
+  edits; an outdated draft is cleared, not silently applied to the current plan.
+  Group trips ask for total traveler count, including the planner, or allow an
+  explicitly undecided count.
 - Geoapify resolves the city; the user confirms the actual city/country result.
   Lookup is not hardcoded to New York or the original five validation cities.
   Other destinations are experimental and depend on provider coverage.
