@@ -39,19 +39,12 @@ The homepage/intake can run without API keys; live lookup/generation cannot.
 
 ## Install and run locally
 
-The runnable project is currently on the `UI` branch:
-
 ```sh
 git clone --branch UI https://github.com/99Niki/Singularity.git
 cd Singularity
-npm ci
-cp .env.example .env.local
 ```
 
-On an existing checkout, skip cloning and **do not overwrite an existing `.env`
-or `.env.local`**. Edit your existing settings file instead.
-
-Set the two private keys in `.env.local`:
+copy `.env.local` to `.env`:
 
 ```dotenv
 GEMINI_API_KEY=your_gemini_key
@@ -75,10 +68,6 @@ npm run build
 npm run start -- --hostname 127.0.0.1 --port 3001
 ```
 
-This serves the optimized UI, but **live endpoints deliberately return HTTP 503
-in production mode**. Use `npm run dev` for live planning. Authentication, durable
-jobs, and persistent quotas must be implemented before a public live release;
-changing the host/port is not a substitute for those safeguards.
 
 ## How to use it
 
