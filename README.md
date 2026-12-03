@@ -155,7 +155,7 @@ than invented data; the existing open plan remains manually editable.
 ## Checks
 
 ```sh
-node --test tests/*.test.mjs
+npm test
 npm run lint
 npm run typecheck
 npm run build
@@ -164,6 +164,33 @@ npm audit
 
 Unit tests need no API keys and make no provider requests. Live generation consumes
 provider quota. Build success is not a claim of production deployment readiness.
+
+### Continuous integration
+
+GitHub Actions runs the **CI / Quality checks** job on every push and pull request,
+or manually from the Actions tab. It installs dependencies with `npm ci` using
+Node.js 22, then runs type checking, lint, offline tests, and a production build.
+See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+The type-check command generates Next.js route types first, so it also works in a
+fresh checkout without a previous development server or build.
+
+No API keys, repository secrets, live provider calls, or deployments are used by
+this workflow. Keep the `tests/` folder: CI runs those tests to catch regressions;
+it does not replace them. These checks do not cover browser/mobile interactions
+or live provider behavior.
+
+Work on a feature branch, run the checks locally, then push and open a pull
+request. Review the diff and CI results before merging. GitHub-hosted runner usage
+is subject to your repository's GitHub Actions allowance; no paid services are
+configured here.
+
+To require CI before merging, after the workflow has run on GitHub, a repository
+administrator can create a branch ruleset targeting `main` under **Settings →
+Rules → Rulesets** (availability depends on the repository plan/visibility).
+Require pull requests and the **Quality checks** status check, and keep force
+pushes/deletions blocked. Branch enforcement is a GitHub setting, not enabled by
+adding the workflow file. This change was prepared with coding-agent assistance;
+no commit, push, deployment, or repository-setting change is performed automatically.
 
 ## Source layout
 
