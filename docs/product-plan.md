@@ -27,7 +27,8 @@ guarantee.
 | Editing | Change times/durations, move/reorder/delete stops, add unused provider candidates, and undo the last stop edit. |
 | Replacement safety | Preference changes do not rewrite the current plan. Opening a different generated draft requires confirmation before replacing an opened plan. |
 | Lifetime | Local, session-only planning. Refresh clears the trip; backend access expires. No account-backed saving. |
-| Local quality checks | Offline tests, types, lint, and production compilation. CI setup is not complete; the existing workflow file is a draft. |
+| Local checks | Offline tests, types, lint, production compilation, and a built-app production-safety smoke check pass locally. |
+| CI workflow | GitHub Actions is configured to run the checks on pushes, pull requests, and merge-queue entries, save a test report, and use no provider keys. The improved workflow still needs its first GitHub run. |
 
 See the [implementation guide](live-planner.md) for source coverage, safeguards,
 known failures, and what has actually been tested.
@@ -40,7 +41,7 @@ known failures, and what has actually been tested.
 - Verified flight/hotel options, bookings/payments, or complete budget estimates.
 - Embedded traveler reviews, social-media imports, or unrestricted social scraping.
 - A public deployment with authentication, durable jobs, and enforceable quotas.
-- Completed/verified CI and required GitHub merge checks.
+- Confirmed required-merge-check and branch-protection settings in GitHub.
 
 These are **planned**, not features users can currently access.
 
@@ -51,8 +52,8 @@ These are **planned**, not features users can currently access.
 Keep improving intake → generated itinerary/map → editing. Prioritize useful
 place recommendations, honest missing-data states, keyboard/mobile behavior, and
 the unresolved Leaflet lifecycle issue. Validate the five agreed cities before
-expanding coverage promises.
-Complete CI setup and verify its GitHub runs separately from the existing local checks.
+expanding coverage promises. Keep CI green, add checks for new behavior, and
+configure required merge checks before depending on branch protection.
 
 ### 2. Make planning reliable
 

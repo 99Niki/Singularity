@@ -1,3 +1,5 @@
+Travelers waste time turning scattered recommendations into a practical trip plan. The smallest version is one web workspace that turns a trip request and a few preference questions into an editable, day-by-day itinerary for one city.
+
 # Singularity
 
 **A little less planning. A lot more exploring.**
@@ -159,7 +161,7 @@ and remains unresolved. See the [implementation notes](docs/live-planner.md#know
 | [Product plan](docs/product-plan.md) | What is implemented now and what comes next. |
 | [Product specification](SPEC.md) | The broader proposed product requirements, **not** a list of completed features. |
 | [Environment template](.env.example) | Supported configuration names; contains no real keys. |
-| [Draft CI workflow](.github/workflows/ci.yml) | Proposed automation; CI setup and GitHub verification are still pending. |
+| [CI workflow](.github/workflows/ci.yml) | GitHub Actions checks for types, lint, tests, production build, and production-safety smoke checks. |
 | [Agent instructions](AGENTS.md) | Scope, security, cost, and working rules for coding agents. |
 
 ## Development
@@ -168,25 +170,31 @@ Built with **TypeScript, Next.js, React, and plain CSS**. Gemini handles schedul
 Geoapify provides places/routes; Leaflet displays OpenStreetMap tiles. Wikimedia
 sources supply optional photos and place facts.
 
-Run the local quality checks:
+Run the same checks locally:
 
 ```sh
 npm run typecheck
 npm run lint
 npm test
 npm run build
+npm run test:smoke
 ```
 
-These checks need no API keys and do not call live providers. Browser behavior
-and live provider availability still need separate checks.
+`npm run test:smoke` needs a completed `npm run build`. It starts the production
+server on a temporary local port, checks that the homepage renders, and confirms
+that live-provider endpoints stay disabled. These checks need no API keys and do
+not call live providers. Browser behavior and live provider availability still
+need separate checks.
 
-**CI is not completed yet.** A draft workflow file exists, but automated GitHub
-runs and required merge checks have not been verified. Run the checks locally
-rather than relying on CI.
+**GitHub Actions** runs the workflow on pushes, pull requests, the merge queue, and
+manual runs. It separates code checks from the production build/smoke test, saves
+a JUnit test report, uses pinned action versions, needs no provider keys, and does
+not deploy. The earlier workflow passed on `dev`; confirm the improved workflow on
+its first GitHub run before relying on branch protection.
 
 Work on a feature branch, review changes through a pull request, and merge after
-local checks pass. See [development and planned CI](docs/live-planner.md#development-and-planned-ci)
-for commands, source layout, and the remaining CI setup.
+checks pass. See [development and CI](docs/live-planner.md#development-and-ci)
+for commands, source layout, and recommended repository settings.
 
 OpenCode assisted with development, tests, and documentation. Product decisions
 and free-tier constraints come from the user; commits, pushes, deployments, and

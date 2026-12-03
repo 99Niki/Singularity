@@ -15,7 +15,7 @@ collaboration, or booking features. For installation and a first trip, follow th
 - [Privacy and access](#privacy-and-access)
 - [Free-tier limits](#free-tier-limits)
 - [Known limitations](#known-limitations)
-- [Development and planned CI](#development-and-planned-ci)
+- [Development and CI](#development-and-ci)
 - [Testing record](#testing-record)
 - [Provider references](#provider-references)
 
@@ -226,7 +226,7 @@ Already-open trips remain manually editable when AI or route estimates are unava
 - A Leaflet `_leaflet_pos` lifecycle error was observed during editing/navigation.
   It remains unresolved; successful provider requests do not prove reliable map behavior.
 
-## Development and planned CI
+## Development and CI
 
 ### Commands
 
@@ -236,29 +236,46 @@ Already-open trips remain manually editable when AI or route estimates are unava
 | `npm run typecheck` | Generate Next.js route types, then run TypeScript |
 | `npm run lint` | Run ESLint |
 | `npm test` | Run offline tests without keys or provider requests |
+| `npm run test:ci` | Run the same tests and also write `test-results.xml` |
 | `npm run build` | Check production compilation; does not enable public live planning |
+| `npm run test:smoke` | Start the built app and check the homepage plus production API restrictions |
 | `npm audit` | Optional dependency-advisory check |
+
+`npm run test:smoke` requires `npm run build` first. It chooses a temporary
+loopback port, launches `next start`, and verifies that the homepage renders and
+that live-provider routes return their intentional production-disabled response.
+It does not call Gemini or Geoapify.
 
 ### Branch workflow
 
 Use a feature branch, run the local checks, open a pull request, and review before
 merging. Do not assume GitHub has checked the changes for you.
 
-### CI: setup pending
+### CI workflow
 
-CI is not completed or verified yet. A
-[draft workflow](../.github/workflows/ci.yml) is present, but that file alone is not
-proof of working automation or protected merges.
+The [GitHub Actions workflow](../.github/workflows/ci.yml) runs on pushes, pull
+requests, merge-queue entries, and manual dispatches. It uses Node.js 22, `npm ci`,
+read-only repository permissions, pinned action commit SHAs, and concurrency
+cancellation for superseded runs. It needs no provider keys and does not deploy.
 
-The intended workflow uses Node.js 22 and `npm ci`, followed by types, lint, tests,
-and build on pushes/pull requests or a manual run. The draft uses no provider keys
-and includes no deployment. GitHub execution still needs to be enabled/confirmed
-and tested; runner use is subject to the repository's Actions allowance.
+1. **Types, lint, and tests** installs dependencies, then runs `typecheck`, `lint`,
+   and the JUnit-enabled test command. A unit-test report is uploaded even when
+   tests fail.
+2. **Production build and smoke check** installs dependencies, runs `build`, then
+   starts that build and runs `test:smoke`.
+3. **Quality checks** is a small summary job that fails unless both jobs succeeded.
+   Keeping this stable name lets repository administrators require one status for
+   merges.
 
-After successful GitHub runs have been verified, a repository administrator can require **Quality checks**
+The previous version of this workflow passed on `dev` pushes. The revised workflow
+must still be observed on its first GitHub run; local success does not prove the
+GitHub configuration or runner environment.
+
+After that run succeeds, a repository administrator can require **Quality checks**
 and pull requests for `main` under **Settings → Rules → Rulesets** (availability
 depends on the repository plan/visibility). Adding a workflow file does not enable
-branch protection by itself. Keep force pushes/deletions blocked.
+branch protection by itself. The merge-queue trigger only helps if a merge queue is
+configured. Keep force pushes/deletions blocked.
 
 If GitHub rejects an upload of `.github/workflows/ci.yml`, the Git credential may
 need permission to write workflows. Do not share tokens or remove checks to bypass it.
@@ -277,6 +294,7 @@ src/
     place-details.ts   Source matching, safe links, and photo metadata checks
     place-insight.ts   Source excerpts and visitor recommendation wording
 tests/                 Offline parsing, validation, access, details, and card tests
+scripts/smoke.mjs      Built-app homepage and production-restriction smoke check
 docs/                  Implementation guide and delivery plan
 ```
 
@@ -294,6 +312,7 @@ simplified place cards, and visitor-focused wording.
 | Place facts | A live Mmuseumm introduction described its contemporary-artifact/cabinet-of-curiosities display. | Traveler-review evidence or a ranking claim. |
 | Browser fixtures | Intake edits, compact-card loading, source text/credits, missing states, and preservation of stop times were checked using labeled test data. | A full new live-AI itinerary test. |
 | Responsive/accessibility checks | Compact-card HTML/CSS fit in a 390px iframe without overflow; website links had 44px targets and source links were focusable. | A full real-device or complete keyboard-accessibility audit. |
+| CI automation | The earlier workflow passed on four consecutive `dev` pushes. The improved workflow adds a separate build/smoke job, a saved test report, and a summary check. | The revised workflow has not yet run on GitHub, and required-merge-check settings are not verified. |
 
 Earlier browser checks also exercised a now-retired expanded contact/review panel;
 those historical checks are not evidence for UI controls that no longer exist.
