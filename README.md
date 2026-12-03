@@ -1,217 +1,193 @@
-Travelers waste time turning scattered recommendations into a practical trip plan. The smallest version is one web workspace that turns a trip request and a few preference questions into an editable, day-by-day itinerary for one city.
-
 # Singularity
 
-A colorful, chat-first travel planner built with **TypeScript, Next.js, and React**.
-The current MVP is a **local, session-only prototype**, not a publicly deployable
-service. It uses Gemini for scheduling, Geoapify for real places/routes, and Leaflet
-with OpenStreetMap tiles for the map.
+**A little less planning. A lot more exploring.**
 
-## What works
+Describe a trip, answer a few questions, and turn real places into a day-by-day
+itinerary you can edit.
 
-- Describe a trip; answer missing questions about dates/days, travelers, budget,
-  pace, interests, transportation, and accommodation preferences.
-- Confirm the provider-resolved city, then generate an itinerary from real
-  attraction/restaurant candidates—not a fixed New York sample.
-- Open a map and estimated walking/driving routes.
-- Edit stop times/durations, move stops between days, reorder, add/remove places,
-  and undo the last edit. AI replacements require confirmation.
-- Place cards show a photo beside the title and short planning reason, followed
-  by hours, the address/map link, and an official website link when available.
-  Photos/websites load automatically from free sources; missing website links
-  are omitted. Photos retain source/license attribution.
-- Recommendations lead with a specific reason to go (such as a signature food,
-  collection, or activity), based on attributed Wikipedia/provider facts—not the
-  same interest-based template for every stop. Missing facts are labeled rather
-  than invented; no extra AI call is needed.
+> **Early local prototype:** run it on your own computer. There is no sign-in or
+> account saving yet. **Refreshing the page clears your trip.** This is not ready
+> for public deployment.
 
-**Limits:** one destination, up to 14 days per live generation; 0 means a same-day
-visit. Other cities depend on provider coverage. No live flight/hotel quotes,
-booking, transit timetables, live traffic, guaranteed costs/group capacity, sign-in,
-database persistence, or collaboration. Opening hours can be missing/outdated.
-Refreshing the browser loses the plan. See [SPEC.md](SPEC.md) for the broader plan
-and [live MVP notes](docs/live-planner.md) for implemented behavior and limitations.
+[Quick start](#quick-start) · [Plan a trip](#plan-a-trip) ·
+[Troubleshooting](#troubleshooting) · [Documentation](#documentation) ·
+[Development](#development)
 
-## Prerequisites
+## What you can do
 
-- **Node.js 22 LTS** and its bundled npm (recommended/tested major version).
-  Next.js requires at least Node.js 20.9.
-- Git to clone the repository.
-- Internet access for package installation, Gemini, Geoapify, maps, and web fonts.
-- Free [Gemini API](https://aistudio.google.com/api-keys) and
-  [Geoapify](https://myprojects.geoapify.com/) keys for live generation.
-  Keep accounts on free plans; do not enable billing. Free quotas/model access vary.
+- Plan a solo or group trip to **one destination**.
+- Choose dates or stay flexible; plan up to **14 days**. A `0`-day request means
+  a same-day visit.
+- Set your budget, whether it is per person or for everyone, and what it covers.
+- Go back and edit earlier answers without starting over.
+- Generate an itinerary using real mapped attractions, restaurants, and other places.
+- See place-specific reasons to visit, photos, hours, addresses, and official
+  websites **when the sources provide them**.
+- Follow the map and estimated walking/driving routes.
+- Change times and durations; move, reorder, add, or remove stops; undo the last edit.
 
-No database, Clerk account, or local AI model server is needed for the current MVP.
-The homepage/intake can run without API keys; live lookup/generation cannot.
+Start with **New York, Los Angeles, Chicago, San Francisco, or Las Vegas**.
+Other cities are experimental and depend on provider coverage.
 
-## Install and run locally
+## Quick start
+
+### 1. Get what you need
+
+- **Node.js 22** and npm. Check your installation with `node --version` and `npm --version`.
+- **Git** and an internet connection.
+- A [Gemini API key](https://aistudio.google.com/api-keys) for itinerary generation.
+- A [Geoapify API key](https://myprojects.geoapify.com/) for places and routes.
+
+Use free-tier accounts and **do not enable billing** for this prototype.
+Provider quotas and model access can change. You do not need a database, Clerk,
+or a locally installed AI model.
+
+### 2. Download the project
+
+For a new checkout:
 
 ```sh
-git clone --branch UI https://github.com/99Niki/Singularity.git
+git clone --branch dev https://github.com/99Niki/Singularity.git
 cd Singularity
 ```
 
-copy `.env.local` to `.env`:
+Already have the project? Open its folder in your terminal instead. Do not clone
+over your existing work.
+
+### 3. Install dependencies
+
+```sh
+npm ci
+```
+
+### 4. Add your API keys
+
+For a **new checkout without an existing environment file**, run:
+
+```sh
+cp .env.example .env.local
+```
+
+Open `.env.local` beside `package.json` and fill in:
 
 ```dotenv
 GEMINI_API_KEY=your_gemini_key
 GEOAPIFY_API_KEY=your_geoapify_key
 GEMINI_MODEL=gemini-3.1-flash-lite
+NEXT_TELEMETRY_DISABLED=1
 ```
 
-Start the live local prototype:
+**Already using `.env` or `.env.local`? Edit that file; do not overwrite it.**
+You do not need both. If both exist, `.env.local` takes priority.
+Keep keys private: never commit them or add a `NEXT_PUBLIC_` prefix.
+
+You can explore the homepage and questions without keys, but live planning needs
+both provider keys.
+
+### 5. Start the app
 
 ```sh
-npm run dev -- --hostname 127.0.0.1 --port 3001
+npm run dev -- --hostname localhost --port 3001
 ```
 
-Open **http://localhost:3001**. Restart the server after changing environment
-variables. If port 3001 is occupied, choose another port and open that port.
+Open **[http://localhost:3001](http://localhost:3001)**.
+Keep the terminal running. Use `Ctrl+C` to stop the server.
+Restart it after changing API keys or other environment settings.
 
-### Production compilation and preview
+## Plan a trip
+
+1. **Describe your idea.** For example:
+
+   > A relaxed 3-day trip to New York, with flexible dates and a $500 budget per person.
+
+2. **Answer the missing questions.** Choose solo or group; a group is asked for
+   its total size, including you. Then confirm budget coverage, interests,
+   transportation, and accommodation preferences.
+3. **Review your answers.** Use **View previous answers → Edit**, or **Review your
+   preferences** when intake is complete.
+4. **Confirm the destination.** Click **Find New York** and check the city/country
+   result before proceeding.
+5. **Read the privacy notice.** Accept it only if you are comfortable sending the
+   selected planning preferences to Gemini, then click **Create my live trip draft**.
+   Do not include sensitive personal information.
+6. **Open and adjust the plan.** Choose a day, explore its map, and edit stops.
+   Route estimates refresh when available; your other start times are not shifted.
+
+Photos, source-based recommendations, and website links load automatically.
+Some places have no usable photo or description; missing websites are simply
+omitted. Recommendations are **not traveler reviews or proof that a place is “the best.”**
+
+Returning to the conversation preserves your open plan and manual edits. Preference
+changes apply to a new draft—not silently to the current itinerary. Replacing an
+opened plan with a different draft requires confirmation.
+
+## Know the limits
+
+- **No account saving:** refresh clears the trip. Server-side draft access expires
+  after about an hour or a server restart.
+- **Estimates, not reservations:** confirm hours, accessibility, prices, and group
+  capacity directly with venues.
+- **No verified flight/hotel prices, booking, live traffic, or transit timetables.**
+  A budget guides planning; it is not a guaranteed total.
+- **Incomplete source coverage:** photos and venue details can be missing or
+  outdated. Embedded reviews and social-media feedback are not connected.
+- **Local development only:** do not expose the app through a public deployment or
+  tunnel. `npm run build` checks compilation; production-mode live planning is disabled.
+
+## Troubleshooting
+
+| Problem | What to try |
+| --- | --- |
+| `npm` is not found | Install Node.js 22, reopen the terminal, and check `node --version` / `npm --version`. |
+| A key is “not configured” | Check the spelling and values in your environment file, then restart the server. |
+| Port 3001 is already in use | Use the existing server if it is this project, or choose another port such as `3002` and open that same port. |
+| Next.js says another dev server is running | Use the address it prints, or stop that server in its terminal before starting another. |
+| “Cross-origin requests are not permitted” | Use the exact hostname and port for your server. With the command above, use `http://localhost:3001`, not a mixture of `localhost` and `127.0.0.1`. If it persists, inspect the request/server origin rather than disabling the security check. |
+| Generation fails or reaches a quota | Check provider access and free-tier limits. Your answers and open plan remain available; manual editing does not need AI. Avoid repeated retries. |
+| A photo, website, or recommendation is missing | Source data may be absent or a free source may be unavailable. Missing data is not replaced with invented content. |
+| Live planning returns HTTP 503 after `npm start` | Use `npm run dev` for live planning. Production endpoints are intentionally disabled. |
+
+A Leaflet map error (`_leaflet_pos`) has also been observed during editing/navigation
+and remains unresolved. See the [implementation notes](docs/live-planner.md#known-limitations).
+
+## Documentation
+
+| Document | Read it for |
+| --- | --- |
+| [README.md](README.md) | Setup, everyday use, and common problems—the starting point. |
+| [Live prototype guide](docs/live-planner.md) | Current behavior, configuration, data sources, privacy, quotas, and testing limitations. |
+| [Product plan](docs/product-plan.md) | What is implemented now and what comes next. |
+| [Product specification](SPEC.md) | The broader proposed product requirements, **not** a list of completed features. |
+| [Environment template](.env.example) | Supported configuration names; contains no real keys. |
+| [Draft CI workflow](.github/workflows/ci.yml) | Proposed automation; CI setup and GitHub verification are still pending. |
+| [Agent instructions](AGENTS.md) | Scope, security, cost, and working rules for coding agents. |
+
+## Development
+
+Built with **TypeScript, Next.js, React, and plain CSS**. Gemini handles scheduling;
+Geoapify provides places/routes; Leaflet displays OpenStreetMap tiles. Wikimedia
+sources supply optional photos and place facts.
+
+Run the local quality checks:
 
 ```sh
-npm run build
-npm run start -- --hostname 127.0.0.1 --port 3001
-```
-
-
-## How to use it
-
-1. Enter a request, for example:
-
-   > A relaxed solo 2day trip to Seattle, USA, flexible dates, $500 per person.
-
-2. Answer only the missing questions; choose dates with a calendar or keep them
-   flexible. Specify whether the budget covers the whole trip or destination spending.
-3. Review preferences, click **Find Seattle, USA**, and confirm the resolved city.
-4. Read the privacy notice and consent before clicking **Create my live trip draft**.
-5. Open the result preview. Edit stops directly and check schedule warnings.
-
-Example result from a live development test:
-
-```text
-Seattle, WA, United States of America
-2 days · Solo trip · 8 provider-listed stops
-
-Day 1 included:
-Pioneer Square
-Waterfall Garden
-Chuck's Hole in the Wall Barbecue
-Klondike Gold Rush National Historical Park
-
-Between-stop walking estimates: approximately 6, 6, and 7 minutes
-```
-
-This is a **past example**, not a saved itinerary or current availability claim.
-Your output varies with answers, provider data, and AI generation. Times and visit
-durations are estimates; confirm opening hours and accessibility with venues.
-
-### Known issues
-
-- Intake uses lightweight pattern matching, not AI understanding. Unrecognized
-  phrasing may require an extra answer; review preferences before generation.
-- A Leaflet map lifecycle error (`_leaflet_pos`) was observed during editing/
-  navigation. It remains unresolved; map behavior is not fully reliable yet.
-
-## Settings and defaults
-
-Next.js loads `.env.local` and `.env`; `.env.local` takes precedence over `.env`.
-Shell environment variables take precedence over files.
-
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | Unset | Required for live AI generation; server-only |
-| `GEOAPIFY_API_KEY` | Unset | Required for destination/place/route lookup; server-only |
-| `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Model ID; changing it may affect cost, access, or output |
-| `NEXT_TELEMETRY_DISABLED` | Unset in Next.js; `1` in the template | `1` opts out of Next.js telemetry |
-
-There is **no `MODEL_URL` setting**. The backend calls Google's Gemini API directly;
-it does not require Ollama or a local model endpoint. Never add `NEXT_PUBLIC_` to
-private API keys, paste them into chat, or commit them.
-
-Next.js defaults to port 3000; the commands above explicitly use host port 3001.
-Prototype limits are currently code constants: 0–14 requested days, 10 AI attempts
-and 500 Geoapify credits/day per server process, one generation at a time, 20 jobs
-retained for up to one hour, and 2–10 verified places per route refresh. These are
-not complete account-level spending controls and reset on process restart.
-
-### Privacy and provider failures
-
-Gemini's free tier may use submitted content to improve Google products. Avoid
-sensitive personal information. The raw initial prompt and raw transport/
-accessibility/stay answers are excluded from Gemini requests; selected other
-preferences and place candidates are sent after consent.
-
-Keys stay on the backend. Anonymous live endpoints accept localhost development
-requests only, and draft access requires a random bearer token. This does not make
-the prototype safe to expose publicly. Quota/provider failures show an error rather
-than invented data; the existing open plan remains manually editable.
-
-## Checks
-
-```sh
-npm test
-npm run lint
 npm run typecheck
+npm run lint
+npm test
 npm run build
-npm audit
 ```
 
-Unit tests need no API keys and make no provider requests. Live generation consumes
-provider quota. Build success is not a claim of production deployment readiness.
+These checks need no API keys and do not call live providers. Browser behavior
+and live provider availability still need separate checks.
 
-### Continuous integration
+**CI is not completed yet.** A draft workflow file exists, but automated GitHub
+runs and required merge checks have not been verified. Run the checks locally
+rather than relying on CI.
 
-GitHub Actions runs the **CI / Quality checks** job on every push and pull request,
-or manually from the Actions tab. It installs dependencies with `npm ci` using
-Node.js 22, then runs type checking, lint, offline tests, and a production build.
-See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
-The type-check command generates Next.js route types first, so it also works in a
-fresh checkout without a previous development server or build.
+Work on a feature branch, review changes through a pull request, and merge after
+local checks pass. See [development and planned CI](docs/live-planner.md#development-and-planned-ci)
+for commands, source layout, and the remaining CI setup.
 
-No API keys, repository secrets, live provider calls, or deployments are used by
-this workflow. Keep the `tests/` folder: CI runs those tests to catch regressions;
-it does not replace them. These checks do not cover browser/mobile interactions
-or live provider behavior.
-
-Work on a feature branch, run the checks locally, then push and open a pull
-request. Review the diff and CI results before merging. GitHub-hosted runner usage
-is subject to your repository's GitHub Actions allowance; no paid services are
-configured here.
-
-To require CI before merging, after the workflow has run on GitHub, a repository
-administrator can create a branch ruleset targeting `main` under **Settings →
-Rules → Rulesets** (availability depends on the repository plan/visibility).
-Require pull requests and the **Quality checks** status check, and keep force
-pushes/deletions blocked. Branch enforcement is a GitHub setting, not enabled by
-adding the workflow file. This change was prepared with coding-agent assistance;
-no commit, push, deployment, or repository-setting change is performed automatically.
-
-## Source layout
-
-```text
-src/
-  app/                 Next.js page, layout, global styles
-    api/               Destination, plan-job, and route endpoints
-  components/          Intake, timing/traveler controls, live preview/editor/map
-  lib/
-    server/            Private provider adapters, job access, HTTP/cost guards
-    live-types.ts      Shared live plan and route types
-    live-validation.ts Request, AI-output, and schedule checks
-    intake.ts          Local preference parsing and question definitions
-tests/                 Offline intake/validation tests
-docs/                  Product plan and live setup/limitations
-```
-
-No fixed sample itinerary is bundled as a fallback for live provider failures.
-Clerk, PostgreSQL/Supabase, and Drizzle remain planned follow-up integrations.
-
-## Agent use
-
-OpenCode assisted with requirements, UI development, provider integration, tests,
-and documentation. User decisions set the chat-first flow, deferred sign-in, and
-free-tier constraints. [AGENTS.md](AGENTS.md) records the agent's scope, stack,
-security, cost, and testing rules. Commits, pushes, deployments, and paid services
-require explicit approval.
+OpenCode assisted with development, tests, and documentation. Product decisions
+and free-tier constraints come from the user; commits, pushes, deployments, and
+paid services require explicit approval.

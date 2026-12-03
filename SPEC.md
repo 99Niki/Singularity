@@ -2,7 +2,8 @@
 
 ## Project stage
 
-**UI branch status:** development has begun on a live local prototype. See
+**Implementation status:** a live local prototype is under development. Start with
+[`README.md`](README.md) for setup and usage. See
 [`docs/live-planner.md`](docs/live-planner.md) for connected features, local setup,
 privacy/cost guards, and known limitations. The requirements below still describe
 the intended product, not a claim that all MVP capabilities are implemented.
@@ -265,25 +266,16 @@ environment-based service credentials. See [README.md](README.md) for exact loca
 commands and settings. PostgreSQL migrations belong to the later
 account-backed persistence phase; they are not required to run the live prototype.
 
-### Running the existing UI prototype
+### Running the current local prototype
 
-The runnable implementation is on `UI`. To use a separate checkout without
-overwriting the current working directory:
+Follow the [README quick start](README.md#quick-start), which uses the `dev` branch
+and is the source of truth for installation commands. The
+[live prototype guide](docs/live-planner.md) documents implemented behavior,
+configuration, provider limits, and testing limitations.
 
-```sh
-git worktree add ../Singularity-ui-preview UI
-cd ../Singularity-ui-preview
-npm ci
-cp .env.example .env.local
-npm run dev -- --hostname 127.0.0.1 --port 3001
-```
-
-Use an unused checkout path; if `UI` is already checked out elsewhere, use that
-existing checkout instead. Set Gemini/Geoapify keys in `.env.local` before using
-live lookup/generation; do not overwrite an existing environment file. Open
-http://localhost:3001. Live places, AI scheduling, maps, and walking/driving estimates
-are connected; authentication, persistence, collaboration, and flight/hotel prices
-are not. Session edits reset on refresh. Production live endpoints remain disabled.
+Authentication, persistence, collaboration, and flight/hotel quotes remain
+unimplemented. Session edits reset on refresh; production live endpoints are
+disabled. A successful local build is not approval for public deployment.
 
 ## Budget and feasibility
 
@@ -300,7 +292,8 @@ when AI quotas are exhausted; route updates may need to wait for service availab
 
 ## Decisions still to evaluate
 
-- AI, places, routing, map-tile, and accommodation/transport providers and their coverage.
+- Production suitability and coverage of the prototype's AI, places, routing, and
+  map-tile providers, plus future accommodation/transport integrations.
 - Feasibility of licensed review summaries and supported TikTok/Instagram embeds.
 - Exact generation quotas, maximum trip size, and a sustainable public-launch budget.
 - Authenticated realtime integration and the approach to concurrent edits and undo.
