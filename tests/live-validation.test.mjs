@@ -45,6 +45,22 @@ test("AI selects real provider IDs; provider names replace any generated names",
   assert.equal(result[0].place.id, "park");
 });
 
+test("stop reasons use each place's source facts, never generic or invented AI prose", () => {
+  const candidates = places.map((place, index) => ({
+    ...place, insight: { text: `Source facts specifically about ${place.name}: collection ${index}.` },
+  }));
+  const result = validateDraft({ stops: [
+    { ...stop("park"), reason: "Invented award-winning destination with five-star reviews" },
+    stop("cafe", 2),
+  ] }, candidates, 2);
+  assert.equal(result[0].reason, candidates[0].insight.text);
+  assert.equal(result[1].reason, candidates[1].insight.text);
+  assert.notEqual(result[0].reason, result[1].reason);
+  assert.doesNotMatch(result[0].reason, /award-winning|reviews|based on your interests/);
+  const missing = validateDraft({ stops: [stop("park")] }, places, 1);
+  assert.match(missing[0].reason, /Place-specific highlights for park are unavailable/);
+});
+
 test("rejects invented places, duplicates, missing days, and invalid times", () => {
   for (const stops of [
     [stop("fake"), stop("cafe", 2)],

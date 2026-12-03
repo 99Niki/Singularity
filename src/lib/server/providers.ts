@@ -1,6 +1,7 @@
 import "server-only";
 import type { DayRoute, Destination, Place, TravelMode } from "../live-types";
 import { PlanningError } from "../live-validation";
+import { providerInsight } from "../place-insight";
 
 type GeoFeature = { properties: Record<string, unknown>; geometry?: { coordinates?: unknown } };
 type GeoResponse = { features?: GeoFeature[] };
@@ -60,6 +61,7 @@ function placeFromFeature({ properties: p }: GeoFeature): Place | null {
     lat: p.lat, lon: p.lon,
     categories: Array.isArray(p.categories) ? p.categories.filter((item): item is string => typeof item === "string") : [],
     openingHours: typeof p.opening_hours === "string" ? p.opening_hours.slice(0, 200) : null,
+    insight: providerInsight(p.description, { lat: p.lat, lon: p.lon }),
   };
 }
 
@@ -97,7 +99,7 @@ For relaxed pace choose fewer visits and longer breaks. Give walking/public-tran
 Times are suggested local HH:MM. Duration is an integer estimate, 15–240 minutes. Leave meal breaks and generous travel buffers; no visits after 21:00.
 No hotel is confirmed: start with the first stop rather than inventing a hotel.
 Preferences: ${JSON.stringify(preferences)}
-Candidates: ${JSON.stringify(candidates.map((place) => ({ id: place.id, name: place.name, lat: place.lat, lon: place.lon, categories: place.categories })))}`;
+Candidates: ${JSON.stringify(candidates.map((place) => ({ id: place.id, name: place.name, lat: place.lat, lon: place.lon, categories: place.categories, description: place.insight?.text ?? null })))}`;
   let response: Response;
   try {
     response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {

@@ -6,6 +6,15 @@ export interface Place {
   lon: number;
   categories: string[];
   openingHours: string | null;
+  insight?: PlaceInsight | null;
+}
+
+export interface PlaceInsight {
+  text: string;
+  sourceName: "Wikipedia" | "Geoapify / OpenStreetMap";
+  sourceUrl: string;
+  licenseName: string;
+  licenseUrl: string;
 }
 
 export interface Destination {
@@ -13,6 +22,23 @@ export interface Destination {
   label: string;
   lat: number;
   lon: number;
+}
+
+export interface PlacePhoto {
+  url: string;
+  sourceUrl: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+}
+
+export interface PlaceDetails {
+  website: string | null;
+  phone: string | null;
+  email: string | null;
+  photo: PlacePhoto | null;
+  insight?: PlaceInsight | null;
+  checkedAt: string;
 }
 
 export interface LiveStop {

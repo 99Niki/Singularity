@@ -57,8 +57,8 @@ export function validateDraft(value: unknown, candidates: Place[], days: number)
     return {
       id: `stop-${index}`, place, title: place.name, day: Number(stop.day),
       time: stop.time, duration: Number(stop.duration),
-      // A safe templated explanation prevents unsupported factual claims in AI prose.
-      reason: `Suggested ${place.categories.some((category) => category.startsWith("catering")) ? "meal stop" : "visit"} based on your interests, pace, and nearby stops. Visit duration is an AI estimate, not venue information.`,
+      // Use facts for this candidate, never accept ungrounded AI recommendation prose.
+      reason: place.insight?.text ?? `Place-specific highlights for ${place.name} are unavailable. Check the venue's website before deciding to visit.`,
     };
   });
   if (counts.size !== days || [...counts.values()].some((count) => count > 6)) {

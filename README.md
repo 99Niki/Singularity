@@ -16,6 +16,14 @@ with OpenStreetMap tiles for the map.
 - Open a map and estimated walking/driving routes.
 - Edit stop times/durations, move stops between days, reorder, add/remove places,
   and undo the last edit. AI replacements require confirmation.
+- Place cards show a photo beside the title and short planning reason, followed
+  by hours, the address/map link, and an official website link when available.
+  Photos/websites load automatically from free sources; missing website links
+  are omitted. Photos retain source/license attribution.
+- Recommendations lead with a specific reason to go (such as a signature food,
+  collection, or activity), based on attributed Wikipedia/provider facts—not the
+  same interest-based template for every stop. Missing facts are labeled rather
+  than invented; no extra AI call is needed.
 
 **Limits:** one destination, up to 14 days per live generation; 0 means a same-day
 visit. Other cities depend on provider coverage. No live flight/hotel quotes,
