@@ -21,14 +21,15 @@ export function TripWorkspace() {
   const [preferences, setPreferences] = useState<Preferences>({});
   const [started, setStarted] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [history, setHistory] = useState<{ question: string; answer: string }[]>([]);
+  const [editingKey, setEditingKey] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [draft, setDraft] = useState<ReadyDraft | null>(null);
   const [activePlan, setActivePlan] = useState<ReadyDraft | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const questionRef = useRef<HTMLHeadingElement>(null);
-  const question = questions.find((item) => !preferences[item.key]);
+  const history = questions.filter((item) => preferences[item.key]);
+  const question = editingKey ? questions.find((item) => item.key === editingKey) : questions.find((item) => !preferences[item.key]);
   const complete = started && !question;
   const isTimingQuestion = question?.key === "length" || question?.key === "dates";
   const onReady = useCallback((next: ReadyDraft) => setDraft(next), []);
@@ -38,7 +39,7 @@ export function TripWorkspace() {
     setRequest(text.trim());
     setPreferences(parseTripRequest(text));
     setStarted(true);
-    setHistory([]);
+    setEditingKey(null);
     setAnswer("");
     setDraft(null); setActivePlan(null);
     requestAnimationFrame(() => { panelRef.current?.focus(); panelRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }); });
@@ -47,15 +48,36 @@ export function TripWorkspace() {
   function respond(value: string) {
     if (!question || !value.trim()) return;
     const normalized = value.trim();
-    setPreferences((current) => ({ ...current, [question.key]: normalized }));
-    setHistory((current) => [...current, { question: question.title, answer: normalized }]);
+    savePreferences({ [question.key]: normalized });
+  }
+
+  function savePreferences(update: Preferences) {
+    setPreferences((current) => {
+      const next = { ...current, ...update };
+      if ("dates" in update && !update.startDate) {
+        delete next.startDate;
+        delete next.endDate;
+      }
+      return next;
+    });
+    setEditingKey(null);
+    setDraft(null);
     setAnswer("");
     requestAnimationFrame(() => questionRef.current?.focus());
   }
 
+  function editAnswer(key: string) {
+    setEditingKey(key);
+    setAnswer(preferences[key] ?? "");
+    requestAnimationFrame(() => {
+      questionRef.current?.focus();
+      questionRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  }
+
   function reset() {
     if (started && !window.confirm("Start a new trip? This will clear the conversation and any itinerary edits.")) return;
-    setStarted(false); setEditing(false); setRequest(""); setPreferences({}); setHistory([]); setAnswer(""); setShowHistory(false); setDraft(null); setActivePlan(null);
+    setStarted(false); setEditing(false); setEditingKey(null); setRequest(""); setPreferences({}); setAnswer(""); setShowHistory(false); setDraft(null); setActivePlan(null);
   }
 
   return <div className="travel-app">
@@ -78,17 +100,17 @@ export function TripWorkspace() {
           </div> : <section className="conversation-window" ref={panelRef} tabIndex={-1} aria-label="Trip planning conversation">
             <div className="conversation-heading"><span className="assistant-symbol"><Sparkles size={18} /></span><div><strong>Your little trip, taking shape.</strong><small>Quick-choice intake · real AI itinerary generation</small></div><span className="question-count">{complete ? <Check size={18} /> : `${questions.filter((item) => preferences[item.key]).length}/${questions.length}`}</span></div>
             <div className="request-bubble">{request}</div>
-            {history.length > 0 && <><button className="history-toggle" aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>{showHistory ? "Hide" : "View"} previous answers ({history.length})</button>{showHistory && <div className="answer-history">{history.map((entry, index) => <div key={index}><p>{entry.question}</p><strong>{entry.answer}</strong></div>)}</div>}</>}
+            {history.length > 0 && <><button className="history-toggle" aria-expanded={showHistory} onClick={() => setShowHistory(!showHistory)}>{showHistory ? "Hide" : "View"} previous answers ({history.length})</button>{showHistory && <div className="answer-history">{history.map((entry) => <div key={entry.key}><p>{entry.title}</p><strong>{preferences[entry.key]}</strong><button className="preference-edit" onClick={() => editAnswer(entry.key)} aria-label={`Edit: ${entry.title}`}>Edit</button></div>)}</div>}</>}
             <div className="question-content" aria-live="polite" aria-atomic="true">
               {question ? <>
                 <span className="eyebrow">LET’S MAKE IT FEEL LIKE YOU</span>
-                <h2 ref={questionRef} tabIndex={-1}>{isTimingQuestion ? "When’s your little escape?" : question.title}</h2>
-                {isTimingQuestion ? <TripTiming preferences={preferences} onConfirm={(timing) => {
-                  setPreferences((current) => ({ ...current, ...timing }));
-                  setHistory((current) => [...current, { question: "Dates & duration", answer: `${timing.dates} · ${timing.length}` }]);
+                {question.key !== "travelers" && <h2 ref={questionRef} tabIndex={-1}>{isTimingQuestion ? "When’s your little escape?" : question.title}</h2>}
+                {editingKey && <button className="subtle-button" onClick={() => {
+                  setEditingKey(null);
                   setAnswer("");
                   requestAnimationFrame(() => questionRef.current?.focus());
-                }} /> : question.key === "travelers" ? <TravelerCount onConfirm={respond} /> : <>
+                }}>Cancel edit · keep previous answer</button>}
+                {isTimingQuestion ? <TripTiming key={question.key} preferences={preferences} onConfirm={savePreferences} /> : question.key === "travelers" ? <TravelerCount key={preferences.travelers ?? "new"} value={preferences.travelers} headingRef={questionRef} onConfirm={respond} /> : <>
                 <div className="answer-choices">{question.choices.map((choice) => <button key={choice} onClick={() => respond(choice)}>{choice}</button>)}</div>
                 <form className="answer-form" onSubmit={(event) => { event.preventDefault(); respond(answer); }}>
                   <label className="sr-only" htmlFor="custom-answer">Your answer</label>
@@ -99,7 +121,8 @@ export function TripWorkspace() {
                 </>}
               </> : <>
                 <span className="eyebrow">LET’S BRING IT TO LIFE</span><h2 ref={questionRef} tabIndex={-1}>Your preferences are all here.</h2>
-                <details className="preferences-summary"><summary>Review your preferences</summary><dl>{questions.map((item) => <div key={item.key}><dt>{item.title}</dt><dd>{preferences[item.key]}</dd></div>)}</dl></details>
+                <details className="preferences-summary"><summary>Review your preferences</summary><dl>{questions.map((item) => <div key={item.key}><dt>{item.title}</dt><dd>{preferences[item.key]}</dd><button className="preference-edit" onClick={() => editAnswer(item.key)} aria-label={`Edit: ${item.title}`}>Edit</button></div>)}</dl></details>
+                {activePlan && <p className="micro-copy">Preference changes apply to your next draft. Your current plan and manual edits stay unchanged until you confirm a replacement.</p>}
                 <LiveGeneration preferences={preferences} draft={draft} onReady={onReady} onOpen={() => {
                   if (!draft) return;
                   if (activePlan && activePlan.plan.id !== draft.plan.id && !window.confirm("Replace your current plan and manual edits with this new draft?")) return;

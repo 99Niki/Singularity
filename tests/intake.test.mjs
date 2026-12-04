@@ -98,3 +98,13 @@ test("traveler counts support solo trips and larger groups without a preset cap"
   assert.equal(parseTripRequest("a trip for 0 travelers").travelers, undefined);
   assert.equal(parseTripRequest("a trip for 1 travelers").travelers, "Solo trip");
 });
+
+test("asks about travelers before budget and moves to budget after headcount is answered", () => {
+  const preferences = parseTripRequest("3 days in New York, flexible dates");
+  const nextQuestion = (answers) => questions.find((question) => !answers[question.key])?.key;
+  assert.equal(nextQuestion(preferences), "travelers");
+  for (const travelers of ["Solo trip", "4 travelers", "Group — count undecided"]) {
+    assert.equal(nextQuestion({ ...preferences, travelers }), "budget");
+  }
+  assert.equal(nextQuestion({ ...preferences, travelers: "4 travelers", budget: "$900" }), "basis");
+});

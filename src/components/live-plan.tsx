@@ -6,6 +6,7 @@ import type { DayRoute, LiveStop, TravelMode } from "@/lib/live-types";
 import { scheduleWarnings } from "@/lib/live-validation";
 import type { ReadyDraft } from "./live-generation";
 import { TripMap } from "./trip-map";
+import { StopOverview } from "./stop-overview";
 
 export function LivePlanEditor({ draft, active, onBack }: { draft: ReadyDraft; active: boolean; onBack: () => void }) {
   const { plan, access } = draft;
@@ -74,7 +75,7 @@ export function LivePlanEditor({ draft, active, onBack }: { draft: ReadyDraft; a
   return <section className="plan-workspace" aria-labelledby="plan-title">
     <button className="subtle-button" onClick={onBack}><ArrowLeft size={16} /> Back to conversation</button>
     <div className="plan-heading"><div><span className="eyebrow">REAL PLACES. YOUR KIND OF DAYS.</span><h1 id="plan-title" tabIndex={-1}>{plan.destination.label}</h1></div><span className="pill">{plan.days} {plan.days === 1 ? "day" : "days"} · {plan.preferences.travelers}</span></div>
-    <p className="disclosure">Place names and coordinates: Geoapify / OpenStreetMap. Schedule and visit durations: AI estimates, not confirmed opening times. Prices, reservations, group capacity, and accessibility are unverified. Session-only plan; refresh loses it.</p>
+    <p className="disclosure">Places, websites, and hours: Geoapify / OpenStreetMap; confirm details with the venue. Place descriptions cite their source, not traveler reviews. Schedules and visit durations are AI suggestions, not confirmed opening times. Prices, reservations, group capacity, and accessibility are unverified. Session-only plan; refresh loses it.</p>
     <details className="plan-preferences"><summary>Your planning preferences & assumptions</summary><dl>{Object.entries(plan.preferences).filter(([key]) => !["startDate", "endDate"].includes(key)).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><p>No confirmed hotel starting point. Searches cover places within 10 km of the selected city center. Group capacity and budget compliance cannot be guaranteed without price/availability data.</p></details>
     <div className="plan-layout">
       <div>
@@ -90,8 +91,8 @@ export function LivePlanEditor({ draft, active, onBack }: { draft: ReadyDraft; a
           const leg = currentRoute?.legs.find((item) => item.from === stop.id && item.to === next?.id);
           return <article className="itinerary-stop" key={stop.id}>
             <div className="stop-number">{index + 1}</div>
-            <div className="stop-body"><span className="eyebrow">{stop.place ? stop.place.categories.find((category) => category.includes(".")) || "Explore" : "Open break"}</span><h2>{stop.title}</h2><p>{stop.reason}</p>
-              {stop.place && <><p className="place-address">{stop.place.address}</p><p className="micro-copy">Hours: {stop.place.openingHours ? `${stop.place.openingHours} (provider data; confirm with venue)` : "Unavailable — check with the venue"}</p><a className="place-link" href={`https://www.openstreetmap.org/?mlat=${stop.place.lat}&mlon=${stop.place.lon}#map=17/${stop.place.lat}/${stop.place.lon}`} target="_blank" rel="noopener noreferrer">View this location ↗</a></>}
+            <div className="stop-body">
+              <StopOverview key={stop.place?.id ?? stop.id} stop={stop} access={access} active={active} />
               <div className="stop-controls">
                 <label>Start time<input type="time" value={stop.time} aria-label={`Start time for ${stop.title}`} onChange={(event) => { if (event.target.value) edit(stops.map((item) => item.id === stop.id ? { ...item, time: event.target.value } : item)); }} /></label>
                 <label>Minutes<input type="number" min="15" max="480" step="15" value={stop.duration} aria-label={`Duration for ${stop.title}`} onChange={(event) => { const duration = Number(event.target.value); if (Number.isInteger(duration) && duration >= 15 && duration <= 480) edit(stops.map((item) => item.id === stop.id ? { ...item, duration } : item)); }} /></label>
